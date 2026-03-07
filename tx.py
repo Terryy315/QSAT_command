@@ -40,7 +40,7 @@ class tx(gr.top_block):
         ##################################################
         self.samp_rate = samp_rate = 2e6
         self.baud_rate = baud_rate = 1e6
-        self.tx_gain = tx_gain = 0.1
+        self.tx_gain = tx_gain = 10
         self.tx_flag = tx_flag = 1
         self.sps = sps = int(samp_rate / baud_rate)
         self.psk4 = psk4 = digital.constellation_rect([-1-1j, -1+1j, 1+1j, 1-1j], [0, 1, 3, 2],
@@ -74,7 +74,7 @@ class tx(gr.top_block):
         self.osmosdr_sink_0.set_bb_gain((20*tx_flag), 0)
         self.osmosdr_sink_0.set_antenna('', 0)
         self.osmosdr_sink_0.set_bandwidth(0, 0)
-        self.network_socket_pdu_0 = network.socket_pdu('UDP_SERVER', '127.0.0.1', '52001', 10000, False)
+        self.network_socket_pdu_0 = network.socket_pdu('UDP_CLIENT', '127.0.0.1', '52001', 10000, False)
         self.digital_constellation_modulator_0 = digital.generic_mod(
             constellation=psk4,
             differential=True,
@@ -166,6 +166,7 @@ def main(top_block_cls=tx, options=None):
     tb.start()
 
     tb.wait()
+    tb.xmlrpc_server_0.socket.close()
 
 
 if __name__ == '__main__':

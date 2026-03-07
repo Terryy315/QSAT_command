@@ -117,7 +117,7 @@ blocks:
   id: variable
   parameters:
     comment: ''
-    value: '0.1'
+    value: '10'
   states:
     bus_sink: false
     bus_source: false
@@ -177,7 +177,7 @@ blocks:
     mtu: '10000'
     port: '52001'
     tcp_no_delay: 'False'
-    type: UDP_SERVER
+    type: UDP_CLIENT
   states:
     bus_sink: false
     bus_source: false
